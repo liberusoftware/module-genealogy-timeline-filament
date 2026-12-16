@@ -65,7 +65,7 @@ it('configures TimelineEventResource form, table, pages, and delegates CRUD acti
     $tableDelete = collect($table->getRecordActions())
         ->first(static fn (mixed $action): bool => $action instanceof DeleteAction);
     expect($tableDelete)->toBeInstanceOf(DeleteAction::class);
-    $tableDelete->record($record)->process(null, ['record' => $record]);
+    $tableDelete->record($record)->call(['record' => $record]);
 
     $createdPayload = null;
     $this->app->instance(CreateTimelineEventAction::class, new class($createdPayload, $record)
@@ -118,7 +118,7 @@ it('configures TimelineEventResource form, table, pages, and delegates CRUD acti
     $editHeaderActions = Closure::bind(fn (): array => $this->getHeaderActions(), $editPage, EditTimelineEvent::class)();
     expect($editHeaderActions)->toHaveCount(1)
         ->and($editHeaderActions[0])->toBeInstanceOf(DeleteAction::class);
-    $editHeaderActions[0]->record($record)->process(null, ['record' => $record]);
+    $editHeaderActions[0]->record($record)->call(['record' => $record]);
 
     expect($deleted)->toHaveCount(2);
 });
